@@ -6,7 +6,7 @@ class LinearRegression:
     Linear Regression model trained using Batch Gradient Descent.
     """
 
-    def __init__(self, learning_rate=0.0001, epochs=1000):
+    def __init__(self, learning_rate=0.0001, epochs=100000):
         """
         Initializes the model hyperparameters and trainable parameters.
 
