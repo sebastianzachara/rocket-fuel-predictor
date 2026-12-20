@@ -6,7 +6,7 @@ class LinearRegression:
     Linear Regression model trained using Batch Gradient Descent.
     """
 
-    def __init__(self, learning_rate=0.0001, epochs=100000):
+    def __init__(self, learning_rate=0.01, epochs=1000):
         """
         Initializes the model hyperparameters and trainable parameters.
 
@@ -72,6 +72,23 @@ class LinearRegression:
             self.w -= self.learning_rate * dw
             self.b -= self.learning_rate * db
             
+    def r2_score(self, y_true, y_pred):
+        """
+        Computes the coefficient of determination (R^2 score) to evaluate regression fit.
+
+        Args:
+            y_true (np.ndarray): Ground-truth target values.
+            y_pred (np.ndarray): Model predictions.
+
+        Returns:
+            float: R^2 score (1.0 indicates a perfect fit, 0.0 matches a mean baseline).
+        """
+        # Ratio of residual sum of squares to total sum of squares around the true mean
+        ss_res = np.sum((y_true - y_pred) ** 2)
+        ss_tot = np.sum((y_true - np.mean(y_true)) ** 2)
+        r2 = 1 - (ss_res / ss_tot)
+
+        return r2
 
 if __name__ == "__main__":
     X, y = generate_rocket_data()
