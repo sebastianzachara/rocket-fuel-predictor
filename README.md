@@ -1,5 +1,3 @@
-Racja, wewnętrzne bloki z trzema backtickami (````text`) przedwcześnie zamknęły główny blok Markdowna i reszta tekstu wylała się poza kod. Poniżej masz cały `README.md` poprawnie zamknięty w jednym bloku (z czterema backtickami na zewnątrz):
-
 ```markdown
 # Rocket Fuel Predictor — Linear Regression from Scratch
 
